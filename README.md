@@ -1,11 +1,15 @@
 # @vjymisal0/upi-link
 
+[![npm version](https://img.shields.io/npm/v/@vjymisal0/upi-link.svg)](https://www.npmjs.com/package/@vjymisal0/upi-link)
+[![npm downloads](https://img.shields.io/npm/dm/@vjymisal0/upi-link.svg)](https://www.npmjs.com/package/@vjymisal0/upi-link)
+[![CI](https://github.com/vjymisal0/upi-link/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/upi-link/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Create and parse UPI payment deep links with zero runtime dependencies.
+
 ## Module format
 
 This package supports both ESM and CommonJS. Use `import` or `require()` depending on your project.
-
-
-Create and parse UPI payment deep links with zero runtime dependencies.
 
 ## Install
 
