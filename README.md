@@ -36,3 +36,7 @@ console.log(parseUpiLink(link));
 ## License
 
 MIT
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
