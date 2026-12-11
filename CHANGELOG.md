@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
+
 ## 0.1.6
 
 - Added top-level `main`, `module` and `types` fields for tools that ignore `exports`.
