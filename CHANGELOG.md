@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- LICENSE names Vijay Misal as the copyright holder.
+
 ## 0.1.9
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0).
