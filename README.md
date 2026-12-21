@@ -30,7 +30,7 @@ const link = createUpiLink({
 });
 
 console.log(link);
-// upi://pay?pa=merchant%40upi&cu=INR&pn=Example+Store&am=499&tn=Order+123
+// upi://pay?pa=merchant%40upi&cu=INR&pn=Example%20Store&am=499&tn=Order%20123
 
 console.log(parseUpiLink(link));
 ```

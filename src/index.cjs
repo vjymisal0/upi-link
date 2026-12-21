@@ -38,7 +38,8 @@ function createUpiLink({ pa, pn, am, cu = "INR", tn, tr, mc } = {}) {
   for (const [key, value] of [["pn", pn], ["am", am], ["tn", tn], ["tr", tr], ["mc", mc]]) {
     if (value !== undefined && value !== null && String(value) !== "") params.set(key, String(value));
   }
-  return `upi://pay?${params.toString()}`;
+  // URLSearchParams writes spaces as "+"; UPI links use "%20". A literal plus is already "%2B".
+  return `upi://pay?${params.toString().replaceAll("+", "%20")}`;
 }
 
 /**

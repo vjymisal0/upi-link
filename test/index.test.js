@@ -9,7 +9,22 @@ test("validates VPA syntax", () => {
 
 test("creates an encoded UPI link", () => {
   const link = createUpiLink({ pa: "merchant@upi", pn: "Test Store", am: 125.5, tn: "Order #42" });
-  assert.equal(link, "upi://pay?pa=merchant%40upi&cu=INR&pn=Test+Store&am=125.5&tn=Order+%2342");
+  assert.equal(link, "upi://pay?pa=merchant%40upi&cu=INR&pn=Test%20Store&am=125.5&tn=Order%20%2342");
+});
+
+test("both entry points write spaces as %20 and keep a literal plus", async () => {
+  const { createRequire } = await import("node:module");
+  const cjs = createRequire(import.meta.url)("../src/index.cjs");
+  const payment = { pa: "merchant@upi", pn: "A + B", tn: "50% off" };
+  for (const api of [{ createUpiLink, parseUpiLink }, cjs]) {
+    const link = api.createUpiLink(payment);
+    assert.equal(link, "upi://pay?pa=merchant%40upi&cu=INR&pn=A%20%2B%20B&tn=50%25%20off");
+    assert.deepEqual(api.parseUpiLink(link), { ...payment, cu: "INR" });
+  }
+});
+
+test("still parses links that use + for spaces", () => {
+  assert.equal(parseUpiLink("upi://pay?pa=merchant%40upi&pn=Example+Store").pn, "Example Store");
 });
 
 test("parses a UPI link", () => {
