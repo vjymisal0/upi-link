@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- Fixed `createUpiLink` writing spaces as `+`. It now writes `%20`, as in the NPCI UPI linking specification.
+
 ## 0.1.10
 
 - LICENSE names Vijay Misal as the copyright holder.
