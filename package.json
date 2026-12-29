@@ -1,6 +1,6 @@
 {
   "name": "@vjymisal0/upi-link",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -57,7 +57,7 @@
   "engines": {
     "node": ">=18"
   },
-  "homepage": "https://github.com/vjymisal0/upi-link#readme",
+  "homepage": "https://upi-link.vijaymisal.tech",
   "bugs": {
     "url": "https://github.com/vjymisal0/upi-link/issues"
   }
