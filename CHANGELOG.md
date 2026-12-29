@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- `createUpiLink` now rejects amounts that payment apps cannot read: blank text, exponents such as `"1e3"`, hexadecimal and more than 2 decimal places.
+- Number amounts no longer carry floating-point noise: `49.99 * 3` is written as `149.97`.
+
 ## 0.1.11
 
 - Fixed `createUpiLink` writing spaces as `+`. It now writes `%20`, as in the NPCI UPI linking specification.

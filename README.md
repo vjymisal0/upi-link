@@ -35,6 +35,8 @@ console.log(link);
 console.log(parseUpiLink(link));
 ```
 
+`am` takes a number or a plain decimal string such as `"499.50"`. Negative amounts, exponents such as `"1e3"` and more than 2 decimal places throw a `TypeError`.
+
 `isValidVpa` checks syntax only. It cannot confirm that a VPA exists or that a payment will succeed.
 
 ## License

@@ -12,13 +12,27 @@ function isValidVpa(value) {
   return typeof value === "string" && VPA_PATTERN.test(value.trim());
 }
 
+// Payment apps expect rupees as plain digits with at most two decimals.
+function formatAmount(am) {
+  let text = typeof am === "string" ? am.trim() : "";
+  if (typeof am === "number") {
+    const rounded = Math.round(am * 100) / 100;
+    // Drop floating-point noise such as 149.97000000000003, but keep a real third decimal.
+    text = String(Math.abs(am - rounded) < 1e-9 ? rounded : am);
+  }
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) {
+    throw new TypeError("am must be a non-negative number with at most 2 decimal places");
+  }
+  return text;
+}
+
 /**
  * Create a UPI payment deep link.
  *
  * @param {object} options
  * @param {string} options.pa Payee VPA, for example merchant@upi.
  * @param {string} [options.pn] Payee display name.
- * @param {number|string} [options.am] Amount in INR. Must be non-negative.
+ * @param {number|string} [options.am] Amount in INR. Must be non-negative, with at most 2 decimal places.
  * @param {string} [options.cu="INR"] Currency code.
  * @param {string} [options.tn] Transaction note.
  * @param {string} [options.tr] Transaction reference.
@@ -27,15 +41,13 @@ function isValidVpa(value) {
  */
 function createUpiLink({ pa, pn, am, cu = "INR", tn, tr, mc } = {}) {
   if (!isValidVpa(pa)) throw new TypeError("pa must be a valid UPI VPA");
-  if (am !== undefined && (am === "" || !Number.isFinite(Number(am)) || Number(am) < 0)) {
-    throw new TypeError("am must be a non-negative number");
-  }
+  const amount = am === undefined || am === null ? undefined : formatAmount(am);
   if (typeof cu !== "string" || !/^[A-Za-z]{3}$/.test(cu)) {
     throw new TypeError("cu must be a 3-letter currency code");
   }
 
   const params = new URLSearchParams({ pa: pa.trim(), cu: cu.toUpperCase() });
-  for (const [key, value] of [["pn", pn], ["am", am], ["tn", tn], ["tr", tr], ["mc", mc]]) {
+  for (const [key, value] of [["pn", pn], ["am", amount], ["tn", tn], ["tr", tr], ["mc", mc]]) {
     if (value !== undefined && value !== null && String(value) !== "") params.set(key, String(value));
   }
   // URLSearchParams writes spaces as "+"; UPI links use "%20". A literal plus is already "%2B".

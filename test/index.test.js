@@ -43,3 +43,26 @@ test("CommonJS entry point exposes the public API", async () => {
   const api = createRequire(import.meta.url)("../src/index.cjs");
   assert.equal(api.isValidVpa("merchant@upi"), true);
 });
+
+test("both entry points reject amounts a payment app cannot read", async () => {
+  const { createRequire } = await import("node:module");
+  const cjs = createRequire(import.meta.url)("../src/index.cjs");
+  for (const api of [{ createUpiLink }, cjs]) {
+    for (const am of ["", "   ", "1e3", "0x10", "1.005", 1.005, 1e21, "10.", "abc", NaN, Infinity, true, []]) {
+      assert.throws(() => api.createUpiLink({ pa: "merchant@upi", am }), /non-negative number with at most 2 decimal places/, String(am));
+    }
+  }
+});
+
+test("both entry points write amounts as plain decimals", async () => {
+  const { createRequire } = await import("node:module");
+  const cjs = createRequire(import.meta.url)("../src/index.cjs");
+  for (const api of [{ createUpiLink, parseUpiLink }, cjs]) {
+    const amount = (am) => api.parseUpiLink(api.createUpiLink({ pa: "merchant@upi", am })).am;
+    assert.equal(amount(" 10.50 "), "10.50");
+    assert.equal(amount(0), "0");
+    assert.equal(amount(125.5), "125.5");
+    assert.equal(amount(49.99 * 3), "149.97"); // 149.97000000000003 in floating point
+    assert.equal(amount(null), undefined);
+  }
+});
