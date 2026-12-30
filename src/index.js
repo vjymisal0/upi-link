@@ -55,6 +55,7 @@ export function createUpiLink({ pa, pn, am, cu = "INR", tn, tr, mc } = {}) {
 
 /**
  * Parse a UPI payment link into its query parameters.
+ * Throws if the link has no valid payee, or repeats a field so that its meaning is unclear.
  *
  * @param {string} link
  * @returns {Record<string, string>}
@@ -63,5 +64,11 @@ export function parseUpiLink(link) {
   if (typeof link !== "string" || !link.startsWith("upi://pay?")) {
     throw new TypeError("link must be a UPI payment link starting with upi://pay?");
   }
-  return Object.fromEntries(new URL(link).searchParams.entries());
+  const params = {};
+  for (const [key, value] of new URL(link).searchParams) {
+    if (Object.hasOwn(params, key)) throw new TypeError(`link must not repeat a field: ${key}`);
+    Object.defineProperty(params, key, { value, writable: true, enumerable: true, configurable: true });
+  }
+  if (!isValidVpa(params.pa)) throw new TypeError("link must contain a valid UPI VPA in pa");
+  return params;
 }

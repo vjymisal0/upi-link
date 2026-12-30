@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `parseUpiLink` now throws a `TypeError` if a link has no valid UPI ID in `pa`. It used to return the other fields.
+- `parseUpiLink` now throws if a link repeats a field. It used to keep the last value, so a link with two UPI IDs could show the wrong payee.
+
 ## 0.1.12
 
 - `createUpiLink` now rejects amounts that payment apps cannot read: blank text, exponents such as `"1e3"`, hexadecimal and more than 2 decimal places.
