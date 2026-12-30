@@ -66,3 +66,18 @@ test("both entry points write amounts as plain decimals", async () => {
     assert.equal(amount(null), undefined);
   }
 });
+
+test("both entry points refuse to parse a link without one valid payee", async () => {
+  const { createRequire } = await import("node:module");
+  const cjs = createRequire(import.meta.url)("../src/index.cjs");
+  for (const api of [{ parseUpiLink }, cjs]) {
+    for (const link of ["upi://pay?", "upi://pay?am=10", "upi://pay?pa=&am=10", "upi://pay?pa=not-a-vpa"]) {
+      assert.throws(() => api.parseUpiLink(link), { name: "TypeError", message: "link must contain a valid UPI VPA in pa" }, link);
+    }
+    assert.throws(
+      () => api.parseUpiLink("upi://pay?pa=shop%40upi&pa=stranger%40upi"),
+      { name: "TypeError", message: "link must not repeat a field: pa" }
+    );
+    assert.throws(() => api.parseUpiLink("upi://pay?pa=shop%40upi&am=1&am=1000"), /must not repeat a field: am/);
+  }
+});
